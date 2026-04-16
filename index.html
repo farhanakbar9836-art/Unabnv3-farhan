@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>UNBANNED WA BY FARHAN | ARCADE GAME</title>
+  
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 30%, #0a0f1e 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* HUJAN */
+    .rain-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .rain-drop {
+      position: absolute;
+      background: linear-gradient(180deg, rgba(0, 255, 200, 0.6), rgba(0, 255, 200, 0.1));
+      width: 2px;
+      height: 20px;
+      border-radius: 0 0 2px 2px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* PIXEL OVERLAY */
+    .pixel-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(0, 255, 100, 0.04) 0px, rgba(0, 255, 100, 0.04) 2px, transparent 2px, transparent 8px),
+        repeating-linear-gradient(90deg, rgba(0, 255, 100, 0.04) 0px, rgba(0, 255, 100, 0.04) 2px, transparent 2px, transparent 8px);
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px rgba(0, 255, 136, 0.3); border-color: rgba(0, 255, 136, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(0, 255, 136, 0.7); border-color: rgba(0, 255, 136, 1); }
+      100% { box-shadow: 0 0 5px rgba(0, 255, 136, 0.3); border-color: rgba(0, 255, 136, 0.3); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(15, 25, 45, 0.85);
+      backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      border: 1px solid rgba(0, 255, 136, 0.4);
+      animation: glow 3s infinite;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 204, 255, 0.15));
+      padding: 1.2rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+    }
+    .card-header h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ff88, #00ccff, #ff66cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .gacor {
+      display: inline-block;
+      margin-top: 0.3rem;
+      padding: 0.2rem 1rem;
+      background: rgba(0, 255, 136, 0.2);
+      border-radius: 100px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #00ff88;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.7; text-shadow: 0 0 2px #00ff88; }
+      50% { opacity: 1; text-shadow: 0 0 10px #00ff88; }
+    }
+
+    .card-body { padding: 1.2rem; }
+
+    /* FORM */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #b0c4de;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(30, 40, 60, 0.8);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 1rem;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+    .btn-primary { background: linear-gradient(135deg, #00cc88, #009966); color: white; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 204, 136, 0.4); }
+    .btn-danger { background: linear-gradient(135deg, #ff4444, #cc0000); color: white; }
+    .btn-game { background: linear-gradient(135deg, #ff6b35, #f7c948); color: white; }
+    .btn-disabled { background: #555; cursor: not-allowed; opacity: 0.6; }
+
+    /* COIN DISPLAY */
+    .coin-display {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 193, 7, 0.1));
+      border: 1px solid #ffcc00;
+      border-radius: 1rem;
+      padding: 0.6rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .coin-display h3 {
+      color: #ffcc00;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .coin-display p { color: #aaa; font-size: 0.65rem; }
+
+    /* GAME ARENA */
+    .game-arena {
+      background: #0a0f1e;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      margin: 1rem 0;
+      text-align: center;
+      border: 2px solid #00ff88;
+    }
+    .game-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      font-size: 0.7rem;
+      font-family: 'Press Start 2P', monospace;
+    }
+    .game-stats span { color: #ffcc00; }
+    .canvas-container {
+      display: flex;
+      justify-content: center;
+    }
+    canvas {
+      background: #1a1a2e;
+      border-radius: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+      height: auto;
+      border: 1px solid #00ff88;
+    }
+    .game-controls {
+      margin-top: 0.8rem;
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .game-controls button {
+      padding: 0.4rem 1rem;
+      font-size: 0.7rem;
+      width: auto;
+    }
+
+    /* MENU UNBANNED */
+    .menu-list { display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+    .menu-item {
+      background: linear-gradient(95deg, rgba(10, 47, 47, 0.8), rgba(6, 33, 46, 0.8));
+      border: 1px solid rgba(42, 255, 158, 0.5);
+      border-radius: 1rem;
+      padding: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+    }
+    .menu-item:hover { transform: translateX(5px); border-color: #ffcc00; }
+    .menu-item .method-name { font-weight: 600; color: #ccffdd; font-size: 0.85rem; }
+    .menu-item .method-badge {
+      background: rgba(0, 255, 136, 0.2);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      color: #00ff88;
+    }
+
+    .user-info {
+      background: rgba(0, 255, 136, 0.1);
+      border-radius: 1rem;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+    }
+    .user-info span { color: #00ff88; }
+
+    .error-message {
+      background: rgba(255, 68, 68, 0.2);
+      border: 1px solid #ff4444;
+      border-radius: 0.8rem;
+      padding: 0.5rem;
+      text-align: center;
+      color: #ff8888;
+      font-size: 0.7rem;
+      margin-top: 0.8rem;
+    }
+    .hidden { display: none; }
+    .card-footer {
+      padding: 0.8rem;
+      text-align: center;
+      border-top: 1px solid rgba(0, 255, 136, 0.2);
+      font-size: 0.6rem;
+      color: #6c8dae;
+    }
+  </style>
+</head>
+<body>
+
+<div class="rain-container" id="rainContainer"></div>
+<div class="pixel-overlay"></div>
+
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h1><i class="fas fa-gamepad"></i> UNBANNED WA <span style="color:#00ff88">BY FARHAN</span> <i class="fas fa-coins"></i></h1>
+      <div class="gacor"><i class="fas fa-chart-line"></i> ARCADE GAME | MAIN & KUMPULKAN KOIN <i class="fas fa-fire"></i></div>
+    </div>
+
+    <div class="card-body">
+      <!-- LOGIN VIEW -->
+      <div id="loginView">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Nama Lengkap</label>
+          <input type="text" id="loginName" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label><i class="fab fa-whatsapp"></i> Nomor WhatsApp</label>
+          <input type="tel" id="loginPhone" placeholder="6281234567890">
+        </div>
+        <button class="btn btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i> LOGIN & MAIN</button>
+        <div id="loginError" class="error-message hidden"></div>
+      </div>
+
+      <!-- MAIN VIEW -->
+      <div id="mainView" class="hidden">
+        <div class="user-info" id="userInfo"></div>
+        
+        <!-- COIN DISPLAY -->
+        <div class="coin-display">
+          <p><i class="fas fa-coins"></i> Total Koin Anda</p>
+          <h3 id="coinAmount">0</h3>
+          <p>Minimal 50 koin untuk UNBANNED | 1 skor game = 1 koin</p>
+        </div>
+
+        <!-- GAME ARCADE -->
+        <div class="game-arena">
+          <div class="game-stats">
+            <span>🎮 SCORE: <span id="gameScore">0</span></span>
+            <span>⭐ LEVEL: <span id="gameLevel">1</span></span>
+            <span>💀 NYAWA: <span id="gameLives">3</span></span>
+            <span>🎯 TARGET: <span id="targetScore">10</span></span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="gameCanvas" width="500" height="400" style="width:100%; height:auto; max-width:500px; aspect-ratio:500/400"></canvas>
+          </div>
+          <div class="game-controls">
+            <button id="startGameBtn" class="btn btn-game"><i class="fas fa-play"></i> MULAI GAME</button>
+            <button id="resetGameBtn" class="btn btn-danger"><i class="fas fa-redo"></i> RESET</button>
+          </div>
+          <p style="font-size:0.6rem; color:#aaa; margin-top:0.5rem;">
+            <i class="fas fa-hand-pointer"></i> Klik BOLA HIJAU = +1 Skor | Klik BOLA MERAH = -1 Nyawa
+          </p>
+        </div>
+
+        <!-- UNBANNED MENU -->
+        <div style="margin-top: 0.5rem;">
+          <p style="font-size:0.65rem; color:#aaa; text-align:center;">
+            <i class="fab fa-whatsapp"></i> Klik tombol di bawah untuk kirim laporan ke WhatsApp Support
+          </p>
+          <div id="menuList" class="menu-list"></div>
+        </div>
+        
+        <button class="btn btn-danger" id="logoutBtn" style="margin-top: 0.8rem;">
+          <i class="fas fa-sign-out-alt"></i> LOGOUT
+        </button>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <i class="fas fa-coins"></i> Kumpulkan 50 koin (skor game) untuk UNBANNED
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== HUJAN ====================
+  function createRain() {
+    const container = document.getElementById('rainContainer');
+    for (let i = 0; i < 100; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'rain-drop';
+      drop.style.left = Math.random() * 100 + '%';
+      drop.style.width = (1 + Math.random() * 3) + 'px';
+      drop.style.height = (10 + Math.random() * 25) + 'px';
+      drop.style.animationDuration = (0.4 + Math.random() * 1.5) + 's';
+      drop.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(drop);
+    }
+  }
+  createRain();
+
+  // ==================== GAME ARCADE ====================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  let gameRunning = false;
+  let animationId = null;
+  let score = 0;
+  let lives = 3;
+  let level = 1;
+  let targetScore = 10;
+  
+  let balls = [];
+  let baseSpeed = 2;
+  let spawnRate = 60;
+  let frameCount = 0;
+  
+  // Warna bola: hijau (baik), merah (jahat)
+  const GOOD_COLOR = '#00ff88';
+  const BAD_COLOR = '#ff4444';
+  
+  class Ball {
+    constructor(x, y, radius, type) {
+      this.x = x;
+      this.y = y;
+      this.radius = radius;
+      this.type = type; // 'good' or 'bad'
+      this.vx = (Math.random() - 0.5) * 3;
+      this.vy = (Math.random() - 0.5) * 3;
+    }
+    
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = this.type === 'good' ? GOOD_COLOR : BAD_COLOR;
+      ctx.fill();
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = this.type === 'good' ? '#00ff88' : '#ff4444';
+      ctx.strokeStyle = 'white';
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      
+      // Efek mata
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(this.x - 5, this.y - 5, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(this.x + 5, this.y - 5, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#111';
+      ctx.beginPath();
+      ctx.arc(this.x - 5 + (Math.random() * 1), this.y - 5 + (Math.random() * 1), 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(this.x + 5 + (Math.random() * 1), this.y - 5 + (Math.random() * 1), 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      
+      // Pantul tepi
+      if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) this.vx *= -1;
+      if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) this.vy *= -1;
+      
+      // Batasi posisi
+      this.x = Math.min(Math.max(this.x, this.radius), canvas.width - this.radius);
+      this.y = Math.min(Math.max(this.y, this.radius), canvas.height - this.radius);
+    }
+  }
+  
+  function spawnBall() {
+    const radius = 20;
+    const x = Math.random() * (canvas.width - 2 * radius) + radius;
+    const y = Math.random() * (canvas.height - 2 * radius) + radius;
+    // 70% good, 30% bad
+    const type = Math.random() < 0.7 ? 'good' : 'bad';
+    balls.push(new Ball(x, y, radius, type));
+  }
+  
+  function updateGame() {
+    if (!gameRunning) return;
+    
+    // Spawn bola berdasarkan level
+    frameCount++;
+    let currentSpawnRate = Math.max(20, spawnRate - level * 2);
+    if (frameCount >= currentSpawnRate && balls.length < 15 + level) {
+      spawnBall();
+      frameCount = 0;
+    }
+    
+    // Update semua bola
+    for (let i = 0; i < balls.length; i++) {
+      balls[i].update();
+    }
+    
+    // Cek level up
+    if (score >= targetScore) {
+      level++;
+      targetScore += 10;
+      lives = Math.min(5, lives + 1);
+      document.getElementById('gameLevel').innerText = level;
+      document.getElementById('targetScore').innerText = targetScore;
+      showToastEffect(`🎉 LEVEL UP! Level ${level} 🎉`);
+    }
+    
+    drawCanvas();
+  }
+  
+  function drawCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Grid efek
+    ctx.strokeStyle = 'rgba(0, 255, 136, 0.1)';
+    for (let i = 0; i < canvas.width; i += 40) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, canvas.height);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(canvas.width, i);
+      ctx.stroke();
+    }
+    
+    for (let ball of balls) {
+      ball.draw();
+    }
+    
+    // Update UI game
+    document.getElementById('gameScore').innerText = score;
+    document.getElementById('gameLives').innerText = lives;
+  }
+  
+  function handleCanvasClick(e) {
+    if (!gameRunning) return;
+    
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    
+    let clickX, clickY;
+    if (e.touches) {
+      clickX = (e.touches[0].clientX - rect.left) * scaleX;
+      clickY = (e.touches[0].clientY - rect.top) * scaleY;
+      e.preventDefault();
+    } else {
+      clickX = (e.clientX - rect.left) * scaleX;
+      clickY = (e.clientY - rect.top) * scaleY;
+    }
+    
+    // Cek bola mana yang diklik
+    for (let i = balls.length - 1; i >= 0; i--) {
+      const ball = balls[i];
+      const dx = clickX - ball.x;
+      const dy = clickY - ball.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist <= ball.radius) {
+        if (ball.type === 'good') {
+          score++;
+          balls.splice(i, 1);
+          showToastEffect('+1 SKOR!', '#00ff88');
+          // Update koin user
+          if (currentUser) {
+            let newKoin = (currentUser.koin || 0) + 1;
+            Database.updateKoin(currentUser.nomor, newKoin);
+            currentUser.koin = newKoin;
+            updateCoinDisplay();
+            renderMain();
+          }
+        } else {
+          lives--;
+          balls.splice(i, 1);
+          showToastEffect('-1 NYAWA!', '#ff4444');
+          if (lives <= 0) {
+            gameOver();
+          }
+        }
+        break;
+      }
+    }
+  }
+  
+  function gameOver() {
+    gameRunning = false;
+    if (animationId) cancelAnimationFrame(animationId);
+    showToastEffect('💀 GAME OVER! Tekan Mulai Game untuk bermain lagi 💀', '#ff4444');
+    alert('Game Over! Skor akhir: ' + score);
+    resetGameState();
+  }
+  
+  function resetGameState() {
+    gameRunning = false;
+    score = 0;
+    lives = 3;
+    level = 1;
+    targetScore = 10;
+    balls = [];
+    frameCount = 0;
+    document.getElementById('gameScore').innerText = '0';
+    document.getElementById('gameLives').innerText = '3';
+    document.getElementById('gameLevel').innerText = '1';
+    document.getElementById('targetScore').innerText = '10';
+    drawCanvas();
+  }
+  
+  function startGame() {
+    if (gameRunning) return;
+    resetGameState();
+    gameRunning = true;
+    
+    function gameLoop() {
+      if (!gameRunning) return;
+      updateGame();
+      animationId = requestAnimationFrame(gameLoop);
+    }
+    gameLoop();
+  }
+  
+  function showToastEffect(msg, color = '#00ff88') {
+    let toast = document.createElement('div');
+    toast.style.position = 'fixed';
+    toast.style.bottom = '30%';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.background = color;
+    toast.style.color = '#000';
+    toast.style.padding = '8px 20px';
+    toast.style.borderRadius = '30px';
+    toast.style.fontSize = '14px';
+    toast.style.fontWeight = 'bold';
+    toast.style.zIndex = '1000';
+    toast.style.whiteSpace = 'nowrap';
+    toast.innerText = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 1000);
+  }
+  
+  // ==================== DATABASE ====================
+  class Database {
+    static getUsers() {
+      return JSON.parse(localStorage.getItem("farhan_all_users") || "[]");
+    }
+    
+    static saveUser(user) {
+      let users = this.getUsers();
+      let existing = users.find(u => u.nomor === user.nomor);
+      if (existing) {
+        existing.nama = user.nama;
+        existing.waktuLogin = new Date().toLocaleString('id-ID');
+        existing.koin = existing.koin || 0;
+        localStorage.setItem("farhan_all_users", JSON.stringify(users));
+        return existing;
+      } else {
+        const newUser = {
+          ...user,
+          id: Date.now(),
+          timestamp: new Date().toLocaleString('id-ID'),
+          koin: 0
+        };
+        users.push(newUser);
+        localStorage.setItem("farhan_all_users", JSON.stringify(users));
+        return newUser;
+      }
+    }
+    
+    static getUserByNomor(nomor) {
+      let users = this.getUsers();
+      return users.find(u => u.nomor === nomor) || null;
+    }
+    
+    static updateKoin(nomor, koinBaru) {
+      let users = this.getUsers();
+      let user = users.find(u => u.nomor === nomor);
+      if (user) {
+        user.koin = koinBaru;
+        localStorage.setItem("farhan_all_users", JSON.stringify(users));
+        let active = this.getActiveUser();
+        if (active && active.nomor === nomor) {
+          active.koin = koinBaru;
+          this.setActiveUser(active);
+        }
+        return true;
+      }
+      return false;
+    }
+    
+    static getActiveUser() {
+      return JSON.parse(localStorage.getItem("farhan_active_user") || "null");
+    }
+    
+    static setActiveUser(user) {
+      localStorage.setItem("farhan_active_user", JSON.stringify(user));
+    }
+    
+    static clearActiveUser() {
+      localStorage.removeItem("farhan_active_user");
+    }
+    
+    static getMenu() {
+      const defaultMenu = [
+        { name: "1. UNBANNED SPAM", whatsappNumber: "6281234567890" },
+        { name: "2. UNBANNED HARD SPAM", whatsappNumber: "6281234567890" },
+        { name: "3. UNBANNED PERMANEN", whatsappNumber: "6281234567890" }
+      ];
+      const stored = localStorage.getItem("farhan_unban_menu");
+      return stored ? JSON.parse(stored) : defaultMenu;
+    }
+  }
+  
+  let currentUser = null;
+  let menuData = [];
+  
+  function loadData() {
+    menuData = Database.getMenu();
+  }
+  
+  function updateCoinDisplay() {
+    if (currentUser) {
+      document.getElementById('coinAmount').innerText = currentUser.koin || 0;
+    }
+  }
+  
+  function sendToWhatsApp(phoneNumber, methodName) {
+    if (!currentUser) return;
+    
+    const message = `Halo selamat siang WhatsApp Support,
+
+Saya mendapat masalah yaitu WhatsApp saya terkena BANNED dan WhatsApp saya di RETAS oleh pihak tidak bertanggung jawab.
+
+Tolong UNBANNED WhatsApp saya.
+
+Nomor WhatsApp saya yang di retas: ${currentUser.nomor}
+Nama: ${currentUser.nama}
+Metode yang saya gunakan: ${methodName}
+
+Saya mohon bantuannya segera.
+
+Terima kasih.`;
+    
+    let phone = phoneNumber.replace(/\D/g, '');
+    if (!phone.startsWith('62')) phone = '62' + phone;
+    const waLink = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(waLink, '_blank');
+  }
+  
+  function renderMain() {
+    if (!currentUser) return;
+    
+    document.getElementById('userInfo').innerHTML = `
+      <i class="fas fa-user-circle"></i> <span>${escapeHtml(currentUser.nama)}</span>
+      <i class="fab fa-whatsapp"></i> <span>${currentUser.nomor}</span>
+      <i class="fas fa-coins"></i> <span>${currentUser.koin || 0} Koin</span>
+    `;
+    updateCoinDisplay();
+    
+    const menuContainer = document.getElementById('menuList');
+    menuContainer.innerHTML = '';
+    const hasEnoughCoins = (currentUser.koin || 0) >= 50;
+    
+    menuData.forEach((item) => {
+      const menuDiv = document.createElement('div');
+      menuDiv.className = 'menu-item';
+      if (!hasEnoughCoins) {
+        menuDiv.style.opacity = '0.5';
+        menuDiv.style.cursor = 'not-allowed';
+      }
+      menuDiv.innerHTML = `
+        <div class="method-name"><i class="fab fa-whatsapp"></i> ${escapeHtml(item.name)}</div>
+        <div class="method-badge">${hasEnoughCoins ? '<i class="fas fa-paper-plane"></i> UNBAN' : '<i class="fas fa-lock"></i> Butuh 50 Koin'}</div>
+      `;
+      if (hasEnoughCoins) {
+        menuDiv.onclick = () => sendToWhatsApp(item.whatsappNumber, item.name);
+      }
+      menuContainer.appendChild(menuDiv);
+    });
+    
+    if (!hasEnoughCoins) {
+      const warning = document.createElement('div');
+      warning.className = 'error-message';
+      warning.innerHTML = '<i class="fas fa-coins"></i> Koin belum cukup! Main game untuk kumpulkan 50 koin.';
+      menuContainer.appendChild(warning);
+    }
+  }
+  
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  function doLogin() {
+    const nama = document.getElementById('loginName').value.trim();
+    let nomor = document.getElementById('loginPhone').value.trim();
+    const errorDiv = document.getElementById('loginError');
+    
+    if (!nama) {
+      errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Nama wajib diisi!';
+      errorDiv.classList.remove('hidden');
+      return;
+    }
+    nomor = nomor.replace(/\D/g, '');
+    if (nomor.length < 10) {
+      errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Nomor WA tidak valid!';
+      errorDiv.classList.remove('hidden');
+      return;
+    }
+    if (!nomor.startsWith('62')) nomor = '62' + nomor;
+    
+    let userData = { nama: nama, nomor: nomor, waktuLogin: new Date().toLocaleString('id-ID') };
+    let savedUser = Database.saveUser(userData);
+    currentUser = savedUser;
+    Database.setActiveUser(currentUser);
+    
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('mainView').classList.remove('hidden');
+    errorDiv.classList.add('hidden');
+    
+    loadData();
+    renderMain();
+  }
+  
+  function doLogout() {
+    if (gameRunning) {
+      gameRunning = false;
+      if (animationId) cancelAnimationFrame(animationId);
+    }
+    Database.clearActiveUser();
+    currentUser = null;
+    document.getElementById('loginView').classList.remove('hidden');
+    document.getElementById('mainView').classList.add('hidden');
+    document.getElementById('loginName').value = '';
+    document.getElementById('loginPhone').value = '';
+    resetGameState();
+  }
+  
+  function checkSession() {
+    const savedUser = Database.getActiveUser();
+    if (savedUser) {
+      currentUser = savedUser;
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('mainView').classList.remove('hidden');
+      loadData();
+      renderMain();
+    }
+  }
+  
+  // Event listeners
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+  document.getElementById('startGameBtn').addEventListener('click', startGame);
+  document.getElementById('resetGameBtn').addEventListener('click', () => {
+    resetGameState();
+    if (gameRunning) {
+      gameRunning = false;
+      if (animationId) cancelAnimationFrame(animationId);
+    }
+  });
+  canvas.addEventListener('click', handleCanvasClick);
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    handleCanvasClick(e);
+  });
+  
+  document.getElementById('loginPhone').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('loginName').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') doLogin();
+  });
+  
+  setInterval(() => {
+    if (currentUser) {
+      const updated = Database.getUserByNomor(currentUser.nomor);
+      if (updated && updated.koin !== currentUser.koin) {
+        currentUser.koin = updated.koin;
+        updateCoinDisplay();
+        renderMain();
+      }
+    }
+  }, 2000);
+  
+  checkSession();
+  console.log("%c🎮 ARCADE GAME | TAP & DODGE | KUMPULKAN 50 KOIN UNTUK UNBANNED", "color: #00ff88; font-size: 12px;");
+</script>
+</body>
+</html>
